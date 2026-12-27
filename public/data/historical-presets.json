@@ -1,0 +1,158 @@
+{
+  "2008-4": {
+    "year": 2008,
+    "quarter": 4,
+    "label": "2008 Q4",
+    "sources": {
+      "bokRate": "BIS (2008-12)",
+      "fedEffr": "BIS (2008-12)",
+      "usdkrw": "ECB (2008-12-31)",
+      "macro": "IMF WEO/FM (2008)"
+    },
+    "metrics": {
+      "bokRate": 3.0,
+      "fedEffr": 3.5,
+      "usdkrw": 1321.5,
+      "cpi": 4.7,
+      "gdp": 3.0,
+      "unemp": 3.2,
+      "govDebt": 42.0,
+      "fiscalBal": -1.2,
+      "primaryBal": -0.8,
+      "ktb10y": 3.45,
+      "hhDebt": 74.0,
+      "hhGrowth": 5.5,
+      "pfRisk": 62.0
+    }
+  },
+  "2011-3": {
+    "year": 2011,
+    "quarter": 3,
+    "label": "2011 Q3",
+    "sources": {
+      "bokRate": "BIS (2011-09)",
+      "fedEffr": "BIS (2011-09)",
+      "usdkrw": "ECB (2011-09-30)",
+      "macro": "IMF WEO/FM (2011)"
+    },
+    "metrics": {
+      "bokRate": 3.0,
+      "fedEffr": 3.5,
+      "usdkrw": 1181.2,
+      "cpi": 4.0,
+      "gdp": 3.7,
+      "unemp": 3.4,
+      "govDebt": 42.0,
+      "fiscalBal": -1.2,
+      "primaryBal": -0.8,
+      "ktb10y": 3.45,
+      "hhDebt": 82.0,
+      "hhGrowth": 5.5,
+      "pfRisk": 38.0
+    }
+  },
+  "2020-2": {
+    "year": 2020,
+    "quarter": 2,
+    "label": "2020 Q2",
+    "sources": {
+      "bokRate": "BIS (2020-06)",
+      "fedEffr": "BIS (2020-06)",
+      "usdkrw": "ECB (2020-06-30)",
+      "macro": "IMF WEO/FM (2020)"
+    },
+    "metrics": {
+      "bokRate": 3.0,
+      "fedEffr": 3.5,
+      "usdkrw": 1201.8,
+      "cpi": 0.5,
+      "gdp": -0.7,
+      "unemp": 4.0,
+      "govDebt": 45.9,
+      "fiscalBal": -2.5,
+      "primaryBal": -2.31,
+      "ktb10y": 3.45,
+      "hhDebt": 102.0,
+      "hhGrowth": 4.0,
+      "pfRisk": 42.0
+    }
+  },
+  "2022-4": {
+    "year": 2022,
+    "quarter": 4,
+    "label": "2022 Q4",
+    "sources": {
+      "bokRate": "BIS (2022-12)",
+      "fedEffr": "BIS (2022-12)",
+      "usdkrw": "ECB (2022-12-30)",
+      "macro": "IMF WEO/FM (2022)"
+    },
+    "metrics": {
+      "bokRate": 3.0,
+      "fedEffr": 3.5,
+      "usdkrw": 1260.2,
+      "cpi": 5.1,
+      "gdp": 2.9,
+      "unemp": 2.9,
+      "govDebt": 49.7,
+      "fiscalBal": 0.0,
+      "primaryBal": 0.36,
+      "ktb10y": 3.45,
+      "hhDebt": 101.0,
+      "hhGrowth": 4.0,
+      "pfRisk": 68.0
+    }
+  },
+  "2024-4": {
+    "year": 2024,
+    "quarter": 4,
+    "label": "2024 Q4",
+    "sources": {
+      "bokRate": "BIS (2024-12)",
+      "fedEffr": "BIS (2024-12)",
+      "usdkrw": "ECB (2024-12-31)",
+      "macro": "IMF WEO/FM (2024)"
+    },
+    "metrics": {
+      "bokRate": 3.0,
+      "fedEffr": 3.5,
+      "usdkrw": 1474.8,
+      "cpi": 2.3,
+      "gdp": 2.2,
+      "unemp": 2.8,
+      "govDebt": 49.6,
+      "fiscalBal": -2.6,
+      "primaryBal": -2.33,
+      "ktb10y": 3.45,
+      "hhDebt": 93.5,
+      "hhGrowth": 4.0,
+      "pfRisk": 48.0
+    }
+  },
+  "2025-4": {
+    "year": 2025,
+    "quarter": 4,
+    "label": "2025 Q4",
+    "sources": {
+      "bokRate": "BIS (2025-12)",
+      "fedEffr": "BIS (2025-12)",
+      "usdkrw": "ECB (2025-12-31)",
+      "macro": "IMF WEO/FM (2025)"
+    },
+    "metrics": {
+      "bokRate": 3.0,
+      "fedEffr": 3.5,
+      "usdkrw": 1444.2,
+      "cpi": 2.1,
+      "gdp": 1.1,
+      "unemp": 2.8,
+      "govDebt": 52.4,
+      "fiscalBal": -2.3,
+      "primaryBal": -2.03,
+      "ktb10y": 3.45,
+      "hhDebt": 93.5,
+      "hhGrowth": 4.0,
+      "pfRisk": 48.0
+    }
+  }
+}

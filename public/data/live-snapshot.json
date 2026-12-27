@@ -1,0 +1,603 @@
+{
+  "seq": 1,
+  "updatedAt": "2026-12-27T21:46:12.991329+00:00",
+  "liveProviderCount": 13,
+  "totalProviderCount": 13,
+  "imfRelease": "World Economic Outlook (October 2026)",
+  "metrics": {
+    "bokRate": 3.25,
+    "bokPeriod": "2026-11",
+    "fedEffr": 4.14,
+    "fedPeriod": "2026-12-23",
+    "krUsSpreadBp": -89,
+    "ecbRate": 2.5,
+    "bojRate": 1.25,
+    "usdkrw": 1334.75,
+    "usdkrwDelta": -3.95,
+    "usdkrwPeriod": "2026-12-24",
+    "us10y": 5.04,
+    "us10yPeriod": "2026-12-24",
+    "us2y": 4.85,
+    "us2yPeriod": "2026-12-24",
+    "ktb10y": 3.62,
+    "cpi": 2.7,
+    "cpiPeriod": "2026",
+    "gdp": 3.3,
+    "gdpPeriod": "2026",
+    "unemp": 2.8,
+    "unempPeriod": "2026",
+    "govDebt": 47.3,
+    "govDebtPeriod": "2026",
+    "fiscalBal": -1.3,
+    "fiscalBalPeriod": "2026",
+    "primaryBal": -1.04,
+    "primaryBalPeriod": "2026",
+    "currentAccount": 18.8,
+    "currentAccountPeriod": "2026",
+    "fxReservesBn": 436.6,
+    "fxReservesPeriod": "2025",
+    "hhDebt": 93.5,
+    "hhGrowth": 3.2,
+    "pfRisk": 44.0
+  },
+  "series": {
+    "usdkrw": [
+      {
+        "period": "2026-11-27",
+        "value": 1334.9,
+        "krwPerEur": 1462.65,
+        "usdPerEur": 1.0957
+      },
+      {
+        "period": "2026-11-30",
+        "value": 1330.89,
+        "krwPerEur": 1449.87,
+        "usdPerEur": 1.0894
+      },
+      {
+        "period": "2026-12-01",
+        "value": 1327.45,
+        "krwPerEur": 1447.85,
+        "usdPerEur": 1.0907
+      },
+      {
+        "period": "2026-12-02",
+        "value": 1327.39,
+        "krwPerEur": 1441.01,
+        "usdPerEur": 1.0856
+      },
+      {
+        "period": "2026-12-03",
+        "value": 1321.5,
+        "krwPerEur": 1430.79,
+        "usdPerEur": 1.0827
+      },
+      {
+        "period": "2026-12-04",
+        "value": 1319.85,
+        "krwPerEur": 1425.57,
+        "usdPerEur": 1.0801
+      },
+      {
+        "period": "2026-12-07",
+        "value": 1312.32,
+        "krwPerEur": 1425.84,
+        "usdPerEur": 1.0865
+      },
+      {
+        "period": "2026-12-08",
+        "value": 1318.96,
+        "krwPerEur": 1430.54,
+        "usdPerEur": 1.0846
+      },
+      {
+        "period": "2026-12-09",
+        "value": 1319.41,
+        "krwPerEur": 1435.52,
+        "usdPerEur": 1.088
+      },
+      {
+        "period": "2026-12-10",
+        "value": 1322.24,
+        "krwPerEur": 1435.29,
+        "usdPerEur": 1.0855
+      },
+      {
+        "period": "2026-12-11",
+        "value": 1325.5,
+        "krwPerEur": 1434.19,
+        "usdPerEur": 1.082
+      },
+      {
+        "period": "2026-12-14",
+        "value": 1325.38,
+        "krwPerEur": 1425.31,
+        "usdPerEur": 1.0754
+      },
+      {
+        "period": "2026-12-15",
+        "value": 1341.55,
+        "krwPerEur": 1439.89,
+        "usdPerEur": 1.0733
+      },
+      {
+        "period": "2026-12-16",
+        "value": 1351.5,
+        "krwPerEur": 1446.65,
+        "usdPerEur": 1.0704
+      },
+      {
+        "period": "2026-12-17",
+        "value": 1344.58,
+        "krwPerEur": 1440.18,
+        "usdPerEur": 1.0711
+      },
+      {
+        "period": "2026-12-18",
+        "value": 1345.05,
+        "krwPerEur": 1439.74,
+        "usdPerEur": 1.0704
+      },
+      {
+        "period": "2026-12-21",
+        "value": 1333.26,
+        "krwPerEur": 1427.52,
+        "usdPerEur": 1.0707
+      },
+      {
+        "period": "2026-12-22",
+        "value": 1338.88,
+        "krwPerEur": 1431.26,
+        "usdPerEur": 1.069
+      },
+      {
+        "period": "2026-12-23",
+        "value": 1338.7,
+        "krwPerEur": 1429.46,
+        "usdPerEur": 1.0678
+      },
+      {
+        "period": "2026-12-24",
+        "value": 1334.75,
+        "krwPerEur": 1427.52,
+        "usdPerEur": 1.0695
+      }
+    ],
+    "us10y": [
+      {
+        "period": "2026-11-27",
+        "value": 4.94
+      },
+      {
+        "period": "2026-11-30",
+        "value": 4.93
+      },
+      {
+        "period": "2026-12-01",
+        "value": 5.06
+      },
+      {
+        "period": "2026-12-02",
+        "value": 5.07
+      },
+      {
+        "period": "2026-12-03",
+        "value": 5.08
+      },
+      {
+        "period": "2026-12-04",
+        "value": 5.01
+      },
+      {
+        "period": "2026-12-07",
+        "value": 5.01
+      },
+      {
+        "period": "2026-12-08",
+        "value": 5.01
+      },
+      {
+        "period": "2026-12-09",
+        "value": 4.92
+      },
+      {
+        "period": "2026-12-10",
+        "value": 4.93
+      },
+      {
+        "period": "2026-12-11",
+        "value": 4.88
+      },
+      {
+        "period": "2026-12-14",
+        "value": 4.86
+      },
+      {
+        "period": "2026-12-15",
+        "value": 4.84
+      },
+      {
+        "period": "2026-12-16",
+        "value": 4.9
+      },
+      {
+        "period": "2026-12-17",
+        "value": 4.99
+      },
+      {
+        "period": "2026-12-18",
+        "value": 4.98
+      },
+      {
+        "period": "2026-12-21",
+        "value": 5.02
+      },
+      {
+        "period": "2026-12-22",
+        "value": 5.02
+      },
+      {
+        "period": "2026-12-23",
+        "value": 5.03
+      },
+      {
+        "period": "2026-12-24",
+        "value": 5.04
+      }
+    ],
+    "centralBanks": [
+      {
+        "area": "KR",
+        "label": "한국 (BOK)",
+        "period": "2026-11",
+        "value": 3.25,
+        "prev": 3.0,
+        "history": [
+          {
+            "period": "2025-12",
+            "value": 2.5
+          },
+          {
+            "period": "2026-01",
+            "value": 2.5
+          },
+          {
+            "period": "2026-02",
+            "value": 2.5
+          },
+          {
+            "period": "2026-03",
+            "value": 2.5
+          },
+          {
+            "period": "2026-04",
+            "value": 2.5
+          },
+          {
+            "period": "2026-05",
+            "value": 2.5
+          },
+          {
+            "period": "2026-06",
+            "value": 2.5
+          },
+          {
+            "period": "2026-07",
+            "value": 2.75
+          },
+          {
+            "period": "2026-08",
+            "value": 3.0
+          },
+          {
+            "period": "2026-09",
+            "value": 3.0
+          },
+          {
+            "period": "2026-10",
+            "value": 3.0
+          },
+          {
+            "period": "2026-11",
+            "value": 3.25
+          }
+        ]
+      },
+      {
+        "area": "US",
+        "label": "미국 (Fed)",
+        "period": "2026-11",
+        "value": 3.875,
+        "prev": 3.875,
+        "history": [
+          {
+            "period": "2025-12",
+            "value": 3.625
+          },
+          {
+            "period": "2026-01",
+            "value": 3.625
+          },
+          {
+            "period": "2026-02",
+            "value": 3.625
+          },
+          {
+            "period": "2026-03",
+            "value": 3.625
+          },
+          {
+            "period": "2026-04",
+            "value": 3.625
+          },
+          {
+            "period": "2026-05",
+            "value": 3.625
+          },
+          {
+            "period": "2026-06",
+            "value": 3.625
+          },
+          {
+            "period": "2026-07",
+            "value": 3.625
+          },
+          {
+            "period": "2026-08",
+            "value": 3.625
+          },
+          {
+            "period": "2026-09",
+            "value": 3.875
+          },
+          {
+            "period": "2026-10",
+            "value": 3.875
+          },
+          {
+            "period": "2026-11",
+            "value": 3.875
+          }
+        ]
+      },
+      {
+        "area": "XM",
+        "label": "유로존 (ECB)",
+        "period": "2026-11",
+        "value": 2.5,
+        "prev": 2.5,
+        "history": [
+          {
+            "period": "2025-12",
+            "value": 2.0
+          },
+          {
+            "period": "2026-01",
+            "value": 2.0
+          },
+          {
+            "period": "2026-02",
+            "value": 2.0
+          },
+          {
+            "period": "2026-03",
+            "value": 2.0
+          },
+          {
+            "period": "2026-04",
+            "value": 2.0
+          },
+          {
+            "period": "2026-05",
+            "value": 2.0
+          },
+          {
+            "period": "2026-06",
+            "value": 2.25
+          },
+          {
+            "period": "2026-07",
+            "value": 2.25
+          },
+          {
+            "period": "2026-08",
+            "value": 2.25
+          },
+          {
+            "period": "2026-09",
+            "value": 2.5
+          },
+          {
+            "period": "2026-10",
+            "value": 2.5
+          },
+          {
+            "period": "2026-11",
+            "value": 2.5
+          }
+        ]
+      },
+      {
+        "area": "JP",
+        "label": "일본 (BOJ)",
+        "period": "2026-11",
+        "value": 1.25,
+        "prev": 1.25,
+        "history": [
+          {
+            "period": "2025-12",
+            "value": 0.75
+          },
+          {
+            "period": "2026-01",
+            "value": 0.75
+          },
+          {
+            "period": "2026-02",
+            "value": 0.75
+          },
+          {
+            "period": "2026-03",
+            "value": 0.75
+          },
+          {
+            "period": "2026-04",
+            "value": 0.75
+          },
+          {
+            "period": "2026-05",
+            "value": 0.75
+          },
+          {
+            "period": "2026-06",
+            "value": 1.0
+          },
+          {
+            "period": "2026-07",
+            "value": 1.0
+          },
+          {
+            "period": "2026-08",
+            "value": 1.0
+          },
+          {
+            "period": "2026-09",
+            "value": 1.25
+          },
+          {
+            "period": "2026-10",
+            "value": 1.25
+          },
+          {
+            "period": "2026-11",
+            "value": 1.25
+          }
+        ]
+      },
+      {
+        "area": "GB",
+        "label": "영국 (BOE)",
+        "period": "2026-11",
+        "value": 4.0,
+        "prev": 3.75,
+        "history": [
+          {
+            "period": "2025-12",
+            "value": 3.75
+          },
+          {
+            "period": "2026-01",
+            "value": 3.75
+          },
+          {
+            "period": "2026-02",
+            "value": 3.75
+          },
+          {
+            "period": "2026-03",
+            "value": 3.75
+          },
+          {
+            "period": "2026-04",
+            "value": 3.75
+          },
+          {
+            "period": "2026-05",
+            "value": 3.75
+          },
+          {
+            "period": "2026-06",
+            "value": 3.75
+          },
+          {
+            "period": "2026-07",
+            "value": 3.75
+          },
+          {
+            "period": "2026-08",
+            "value": 3.75
+          },
+          {
+            "period": "2026-09",
+            "value": 3.75
+          },
+          {
+            "period": "2026-10",
+            "value": 3.75
+          },
+          {
+            "period": "2026-11",
+            "value": 4.0
+          }
+        ]
+      }
+    ]
+  },
+  "providers": {
+    "nyfed": {
+      "status": "ok",
+      "ms": 318,
+      "period": "2026-12-23"
+    },
+    "us10y": {
+      "status": "ok",
+      "ms": 400,
+      "period": "2026-12-24"
+    },
+    "us2y": {
+      "status": "ok",
+      "ms": 438,
+      "period": "2026-12-24"
+    },
+    "ecb_fx": {
+      "status": "ok",
+      "ms": 1093,
+      "period": "2026-12-24"
+    },
+    "wb_reserves": {
+      "status": "ok",
+      "ms": 286,
+      "period": "2025"
+    },
+    "imf_gdp": {
+      "status": "ok",
+      "ms": 618,
+      "period": "2026"
+    },
+    "imf_debt": {
+      "status": "ok",
+      "ms": 668,
+      "period": "2026"
+    },
+    "imf_fbal": {
+      "status": "ok",
+      "ms": 504,
+      "period": "2026"
+    },
+    "imf_unemp": {
+      "status": "ok",
+      "ms": 889,
+      "period": "2026"
+    },
+    "imf_cpi": {
+      "status": "ok",
+      "ms": 1034,
+      "period": "2026"
+    },
+    "imf_ca": {
+      "status": "ok",
+      "ms": 515,
+      "period": "2026"
+    },
+    "imf_pbal": {
+      "status": "ok",
+      "ms": 871,
+      "period": "2026"
+    },
+    "bis": {
+      "status": "ok",
+      "ms": 3335,
+      "period": "2026-11"
+    }
+  }
+}
