@@ -37,3 +37,9 @@ python3 server.py
 ## 라이선스
 
 MIT License (코드). 개별 공식 API 데이터의 이용·재배포 조건은 각 제공 기관의 약관을 따릅니다.
+
+### 박웅용 교수 공동연구 모형: 일반화된 테일러 원리
+
+정책 준칙 비교 탭에서 Saroj Bhattarai, Jae Won Lee, Woong Yong Park (2014), *Price indexation, habit formation, and the Generalized Taylor Principle*, JEDC 48, 218–225 ([Dallas Fed working paper 152 원문](https://www.dallasfed.org/-/media/documents/institute/wpapers/2013/0152.pdf))의 균형 결정 조건을 독립적으로 계산합니다.
+논문 (1)–(3)의 동차 시스템에 z^t를 대입해 특성 5차 다항식을 만들고, (12)의 필요조건 및 (13)–(14), (17)의 충분조건을 모든 후보 cos(ω)에서 확인합니다. 필요조건만 충족되면 안정 균형을 단정하지 않습니다. (15)–(16)의 장기 반응 및 가격연동 민감도, 분석 JSON 저장을 제공합니다.
+기본 모수는 가상 예제이며 실측치·한국은행 추정치가 아닙니다. 별도로 추정한 구조모수를 같은 관측 주기로 입력해야 하며, 논문 전체 DSGE 추정·예측이나 현행 정책 준칙 권고로 해석하지 않습니다. 전체 모델의 실증 타당성 검증과 정책 판단은 별개입니다. 원문의 표·그래픽·코드는 복사하지 않았습니다.
