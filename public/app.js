@@ -238,7 +238,7 @@
     };
   }
 
-  let lastHistMeta = null;
+  const historicalSelection = HistoricalData.createHistoricalSelection();
 
   function newState(presetKey = "live", custom = null) {
     const p = custom
@@ -1167,6 +1167,7 @@
     el("btn-refresh-live").addEventListener("click", () => fetchLiveNow(true));
     el("sync-interval").addEventListener("change", resetPollTimer);
     el("btn-apply-live-sim").addEventListener("click", () => {
+      clearHistoricalSelection();
       sim = newState("live");
       syncRulesFromSim();
       syncFiscalFromSim();
@@ -1181,39 +1182,41 @@
     });
 
     // Historical Time Machine helpers
+    function clearHistoricalSelection() {
+      const token = historicalSelection.clear();
+      for (const id of ["h-rate", "h-fed", "h-fx", "h-cpi", "h-gdp", "h-debt", "h-hh", "h-pf"]) {
+        el(id).value = "";
+      }
+      el("hist-active-badge").textContent = "수동 가정 / 데이터 미조회";
+      el("hist-active-badge").className = "badge warn";
+      el("hist-source-meta").textContent = "선택 시점의 데이터를 조회하거나 값을 직접 입력하세요. 비어 있는 입력은 교육용 기본 가정으로 처리됩니다.";
+      el("btn-fetch-hist").disabled = false;
+      el("btn-fetch-hist").textContent = "실제 데이터 불러오기";
+      return token;
+    }
     async function fetchHistoricalPoint(year, quarter) {
+      const token = clearHistoricalSelection();
       const btn = el("btn-fetch-hist");
       const meta = el("hist-source-meta");
       btn.disabled = true;
       btn.textContent = "불러오는 중…";
       meta.textContent = `${year}년 Q${quarter} 공식 과거 데이터(BIS · ECB · IMF)를 불러오는 중입니다…`;
       try {
-        let data = null;
-        const resp = await fetch(`/api/historical?year=${year}&quarter=${quarter}`, { cache: "no-store" });
-        if (resp.ok) {
-          data = await resp.json();
+        let data;
+        let mode = "서버 조회";
+        let resp;
+        try {
+          resp = await fetch(`/api/historical?year=${year}&quarter=${quarter}`, { cache: "no-store" });
+        } catch { /* network unavailable; try exact static checkpoint */ }
+        if (resp?.ok) {
+          data = HistoricalData.requireExactPoint(await resp.json(), year, quarter);
         } else {
           const sResp = await fetch("./data/historical-presets.json", { cache: "no-store" });
-          if (sResp.ok) {
-            const all = await sResp.json();
-            const exact = all[`${year}-${quarter}`];
-            if (exact) {
-              data = exact;
-            } else {
-              // Pick closest saved checkpoint year
-              const keys = Object.keys(all).sort();
-              const closestKey = keys.reduce((best, k) => {
-                const by = Number(best.split("-")[0]);
-                const ky = Number(k.split("-")[0]);
-                return Math.abs(ky - year) < Math.abs(by - year) ? k : best;
-              }, keys[0]);
-              data = { ...all[closestKey], label: `${year} Q${quarter} (근접 스냅샷: ${all[closestKey].label})` };
-            }
-          } else {
-            throw new Error(`HTTP ${resp.status}`);
-          }
+          if (!sResp.ok) throw new Error(`정적 스냅샷 HTTP ${sResp.status}`);
+          data = HistoricalData.selectSnapshot(await sResp.json(), year, quarter);
+          mode = "정적 스냅샷";
         }
-        lastHistMeta = data;
+        if (!historicalSelection.accept(token, data, year, quarter)) return;
         const m = data.metrics || {};
         el("h-rate").value = String(clamp(roundQ(m.bokRate ?? 3.0), 0.5, 7.5));
         el("h-fed").value = String(clamp(round2(m.fedEffr ?? 2.0), 0, 8.0));
@@ -1225,31 +1228,35 @@
         el("h-pf").value = String(Math.round(m.pfRisk ?? 45));
 
         const s = data.sources || {};
-        meta.innerHTML = `<strong>${esc(data.label)} 실제 데이터 로드 완료:</strong> 한은 ${esc(s.bokRate)} · 미국 ${esc(s.fedEffr)} · 환율 ${esc(s.usdkrw)} · 거시 ${esc(s.macro)}. 아래 수치를 원하면 조정한 뒤 시뮬레이션을 시작하세요.`;
-        el("hist-active-badge").textContent = `${data.label} 데이터 준비됨`;
+        meta.innerHTML = `<strong>${esc(data.label)} ${esc(mode)} 로드:</strong> 한은 ${esc(s.bokRate)} · 미국 ${esc(s.fedEffr)} · 환율 ${esc(s.usdkrw)} · 거시 ${esc(s.macro)}. 일부 이전 관측치·연간 추정치·교육용 가정(가계부채·PF 위험·한국 국고채 추정 등)이 포함됩니다. 아래 입력값은 직접 조정할 수 있습니다.`;
+        el("hist-active-badge").textContent = `${data.label} ${mode}`;
         el("hist-active-badge").className = "badge good";
-        showToast(`${data.label} 실제 과거 데이터를 불러왔습니다.`);
+        showToast(`${data.label} ${mode}을 불러왔습니다 (혼합 데이터).`);
       } catch (err) {
-        meta.innerHTML = `<strong style="color:var(--bad)">과거 데이터 조회 실패:</strong> ${esc(err.message)} — 아래 입력칸에서 직접 수치를 입력해 시작할 수도 있습니다.`;
+        if (!historicalSelection.isCurrent(token)) return;
+        meta.innerHTML = `<strong style="color:var(--bad)">과거 데이터 조회 실패:</strong> ${esc(err.message)} — 이전 시점의 값은 사용하지 않습니다. 수동 가정으로 시작할 수 있습니다.`;
       } finally {
-        btn.disabled = false;
-        btn.textContent = "실제 데이터 불러오기";
+        if (historicalSelection.isCurrent(token)) {
+          btn.disabled = false;
+          btn.textContent = "실제 데이터 불러오기";
+        }
       }
     }
 
     function startHistoricalSim() {
       const year = Number(el("hist-year").value) || 2008;
       const quarter = Number(el("hist-quarter").value) || 4;
-      const rate = clamp(roundQ(Number(el("h-rate").value) || 3.0), 0.5, 7.5);
-      const fedEffr = clamp(round2(Number(el("h-fed").value) || 2.0), 0, 8.0);
-      const fx = clamp(round1(Number(el("h-fx").value) || 1250), 900, 1700);
-      const cpi = clamp(round2(Number(el("h-cpi").value) || 2.5), -1.0, 8.0);
-      const gdp = clamp(round2(Number(el("h-gdp").value) || 2.0), -5.0, 8.0);
-      const govDebt = clamp(round1(Number(el("h-debt").value) || 40.0), 15, 110);
-      const hhDebt = clamp(round1(Number(el("h-hh").value) || 85.0), 50, 120);
-      const pfRisk = clamp(round1(Number(el("h-pf").value) || 48), 10, 95);
+      const rate = clamp(roundQ(HistoricalData.finiteInput(el("h-rate").value, 3.0)), 0.5, 7.5);
+      const fedEffr = clamp(round2(HistoricalData.finiteInput(el("h-fed").value, 2.0)), 0, 8.0);
+      const fx = clamp(round1(HistoricalData.finiteInput(el("h-fx").value, 1250)), 900, 1700);
+      const cpi = clamp(round2(HistoricalData.finiteInput(el("h-cpi").value, 2.5)), -1.0, 8.0);
+      const gdp = clamp(round2(HistoricalData.finiteInput(el("h-gdp").value, 2.0)), -5.0, 8.0);
+      const govDebt = clamp(round1(HistoricalData.finiteInput(el("h-debt").value, 40.0)), 15, 110);
+      const hhDebt = clamp(round1(HistoricalData.finiteInput(el("h-hh").value, 85.0)), 50, 120);
+      const pfRisk = clamp(round1(HistoricalData.finiteInput(el("h-pf").value, 48)), 10, 95);
 
-      const m = lastHistMeta?.metrics || {};
+      const point = historicalSelection.get(year, quarter);
+      const m = point?.metrics || {};
       sim = newState("historical", {
         startYear: year,
         startQuarter: quarter,
@@ -1266,7 +1273,7 @@
         ktbYield: m.ktb10y ?? round2(Math.max(1.5, rate + 0.45)),
         hhGrowth: m.hhGrowth ?? 4.0
       });
-      el("hist-active-badge").textContent = `${year} Q${quarter} 출발 · 가상 시뮬 중`;
+      el("hist-active-badge").textContent = `${year} Q${quarter} 출발 · ${point ? "조회값/가정" : "수동 가정"} · 가상 시뮬 중`;
       el("hist-active-badge").className = "badge";
       syncRulesFromSim();
       syncFiscalFromSim();
@@ -1276,7 +1283,9 @@
 
     el("hist-year").addEventListener("input", (e) => {
       el("hist-year-val").textContent = `${e.target.value}년`;
+      clearHistoricalSelection();
     });
+    el("hist-quarter").addEventListener("change", clearHistoricalSelection);
     el("btn-fetch-hist").addEventListener("click", () => {
       fetchHistoricalPoint(Number(el("hist-year").value), Number(el("hist-quarter").value));
     });
@@ -1296,9 +1305,10 @@
         if (btn.dataset.preset === "historical") {
           el("hist-panel").open = true;
           el("hist-panel").scrollIntoView({ behavior: "smooth", block: "nearest" });
-          if (!lastHistMeta) fetchHistoricalPoint(Number(el("hist-year").value), Number(el("hist-quarter").value));
+          if (!historicalSelection.get(Number(el("hist-year").value), Number(el("hist-quarter").value))) fetchHistoricalPoint(Number(el("hist-year").value), Number(el("hist-quarter").value));
           return;
         }
+        clearHistoricalSelection();
         sim = newState(btn.dataset.preset);
         syncRulesFromSim();
         syncFiscalFromSim();
